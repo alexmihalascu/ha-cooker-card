@@ -5,41 +5,43 @@ sensor (air fryers, rice cookers, and similar MIoT-style devices). Reusable acro
 multiple appliances the same way `proxmox-card` is reused across multiple nodes —
 one component, configured per device.
 
+![Cooker card showing an air fryer at 180 °C, with demo data](screenshot.png)
+
 ## Installation
 
 Add this repository to HACS as a custom **Dashboard** repository and install it.
 
 ```yaml
 type: custom:cooker-card
-entity: sensor.xiaomi_de_874869297_maf65_status_p_2_1
+entity: sensor.air_fryer_status
 name: Air Fryer 6.5L
-icon: mdi:air-fryer
+icon: mdi:toaster-oven
 accent: "#ff8a00"
 shape: air-fryer
 primary:
-  entity: number.xiaomi_de_874869297_maf65_target_temperature_p_2_4
+  entity: number.air_fryer_target_temperature
   label: temperatură țintă
-left_time: sensor.xiaomi_de_874869297_maf65_left_time_p_2_5
-fault: sensor.xiaomi_de_874869297_maf65_fault_p_2_2
+left_time: sensor.air_fryer_left_time
+fault: sensor.air_fryer_fault
 selects:
-  - entity: select.xiaomi_de_874869297_maf65_mode_p_2_8
+  - entity: select.air_fryer_mode
     name: Mod
-  - entity: select.xiaomi_de_874869297_maf65_texture_p_2_16
+  - entity: select.air_fryer_texture
     name: Textură
 switches:
-  - entity: switch.xiaomi_de_874869297_maf65_preheat_p_2_9
+  - entity: switch.air_fryer_preheat
     name: Preîncălzire
-  - entity: switch.xiaomi_de_874869297_maf65_auto_keep_warm_p_2_6
+  - entity: switch.air_fryer_auto_keep_warm
     name: Menține cald
 actions:
-  - entity: button.xiaomi_de_874869297_maf65_start_cook_a_2_1
+  - entity: button.air_fryer_start_cook
     name: Start
     icon: mdi:play
     primary: true
-  - entity: button.xiaomi_de_874869297_maf65_pause_a_2_3
+  - entity: button.air_fryer_pause
     name: Pauză
     icon: mdi:pause
-  - entity: button.xiaomi_de_874869297_maf65_cancel_cooking_a_2_2
+  - entity: button.air_fryer_cancel_cooking
     name: Anulează
     icon: mdi:stop
 ```
